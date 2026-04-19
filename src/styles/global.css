@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Fraunces', 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-ink: #0b0a07;
+  --color-paper: #f4efe6;
+  --color-cream: #ebe3d3;
+  --color-umber: #3a2e22;
+  --color-copper: #b5642f;
+  --color-ash: #6b6258;
+}
+
+:root {
+  color-scheme: light;
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-ash);
+  --accent: var(--color-copper);
+  --line: rgba(11, 10, 7, 0.12);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0a07;
+  --fg: #f4efe6;
+  --muted: #a89f92;
+  --accent: #d98a4a;
+  --line: rgba(244, 239, 230, 0.14);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.font-serif { font-family: var(--font-serif); }
+.text-fg { color: var(--fg); }
+.text-muted { color: var(--muted); }
+.text-accent { color: var(--accent); }
+.bg-bg { background: var(--bg); }
+.border-line { border-color: var(--line); }
+
+.serif-display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rule {
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes slow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.pulse-dot {
+  animation: slow-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.9s ease-out both;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  z-index: 1;
+}
+html[data-theme="dark"] .grain::before {
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
