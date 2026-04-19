@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://meridian-x7qp.vercel.app';
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: "You're In | Meridian Coffee Waitlist",
+  url: `${SITE_URL}/thanks`,
+  description:
+    "Thanks for joining the Meridian waitlist. We'll reach out the moment we launch — great coffee is worth the wait.",
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: "You're In", item: `${SITE_URL}/thanks` },
+  ],
+};
+
+const shareText = encodeURIComponent(
+  "I just signed up for Meridian — a new specialty coffee brand that roasts at the line between craft and origin. Launching soon:"
+);
+const shareUrl = encodeURIComponent(SITE_URL);
+---
+<Base
+  title="You're In | Meridian Coffee Waitlist"
+  description="Thanks for joining the Meridian waitlist. We'll reach out the moment we launch — great coffee is worth the wait."
+  structuredData={[webPageSchema, breadcrumbSchema]}
+  noindex={true}
+>
+  <SiteHeader />
+
+  <main class="max-w-3xl mx-auto px-6 sm:px-10 py-24 sm:py-32 text-center fade-up">
+    <div class="eyebrow flex items-center justify-center gap-3 mb-8">
+      <span class="inline-block w-2 h-2 rounded-full bg-current pulse-dot"></span>
+      Confirmed
+    </div>
+
+    <h1 class="serif-display text-6xl sm:text-8xl mb-8">
+      You're on<br/>
+      the <span class="italic text-accent">list</span>.
+    </h1>
+
+    <p class="font-serif italic text-xl sm:text-2xl text-muted max-w-xl mx-auto leading-relaxed">
+      We'll reach out the moment we launch &mdash; great coffee is worth the wait,
+      and yours is almost ready.
+    </p>
+
+    <div class="mt-14 mx-auto max-w-xl border-t border-line pt-12 text-left">
+      <div class="eyebrow mb-4">What happens next</div>
+      <ol class="space-y-4 text-lg leading-relaxed">
+        <li class="flex gap-4">
+          <span class="serif-display text-2xl text-accent leading-none pt-1">01.</span>
+          <span>We'll send a quiet welcome to your inbox within the next few minutes.</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="serif-display text-2xl text-accent leading-none pt-1">02.</span>
+          <span>One dispatch the day our first roast opens for pre-order &mdash; nothing before, nothing after.</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="serif-display text-2xl text-accent leading-none pt-1">03.</span>
+          <span>If you're among the first hundred to join, a free launch bag arrives with your first order.</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="mt-14 flex flex-wrap items-center justify-center gap-4 text-xs tracking-widest uppercase">
+      <a
+        href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 border border-current rounded-full px-5 py-2 text-fg hover:bg-fg hover:text-bg transition-colors"
+      >
+        Share on X
+      </a>
+      <a
+        href={`mailto:?subject=Meridian%20Coffee%20%E2%80%94%20launching%20soon&body=${shareText}%20${shareUrl}`}
+        class="inline-flex items-center gap-2 border border-current rounded-full px-5 py-2 text-fg hover:bg-fg hover:text-bg transition-colors"
+      >
+        Forward by email
+      </a>
+    </div>
+
+    <div class="mt-16 flex items-center justify-center gap-6 text-xs tracking-widest uppercase text-muted">
+      <a href="/" class="hover:text-fg transition-colors">&larr; Home</a>
+      <span class="opacity-40">&middot;</span>
+      <a href="/about" class="hover:text-fg transition-colors">Our Story</a>
+    </div>
+  </main>
+
+  <SiteFooter />
+</Base>

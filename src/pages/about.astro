@@ -1,0 +1,243 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import WaitlistForm from '../components/WaitlistForm.astro';
+
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://meridian-x7qp.vercel.app';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Meridian',
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.svg`,
+  description:
+    'Meridian is a craft coffee roaster brand story anchored in traceability, small-batch roasting, and an editorial voice.',
+  sameAs: [],
+};
+
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Our Story | Meridian Specialty Coffee',
+  url: `${SITE_URL}/about`,
+  description:
+    'Learn what drives Meridian — traceability, craft, and an obsession with origin. Meet the team and discover the philosophy behind every roast.',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: 'Our Story', item: `${SITE_URL}/about` },
+  ],
+};
+---
+<Base
+  title="Our Story | Meridian Specialty Coffee"
+  description="Learn what drives Meridian — traceability, craft, and an obsession with origin. Meet the team and discover the philosophy behind every roast."
+  structuredData={[organizationSchema, aboutPageSchema, breadcrumbSchema]}
+  noindex={true}
+>
+  <SiteHeader />
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-10 pt-20 sm:pt-28 pb-12 fade-up">
+    <nav aria-label="Breadcrumb" class="eyebrow mb-8">
+      <a href="/" class="hover:text-fg transition-colors">Home</a>
+      <span class="mx-2 opacity-40">/</span>
+      <span class="text-fg">Our Story</span>
+    </nav>
+    <div class="eyebrow mb-6">Chapter 00 &middot; The Founders</div>
+    <h1 class="serif-display text-5xl sm:text-7xl lg:text-8xl mb-10 max-w-4xl">
+      Where Every Degree of <span class="italic text-accent">Roast</span> Has a Purpose.
+    </h1>
+    <p class="font-serif italic text-xl sm:text-2xl text-muted max-w-3xl leading-relaxed">
+      Meridian is the quiet, deliberate pursuit of the perfect cup. This is how
+      it started &mdash; and what we're building toward.
+    </p>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-10">
+    <div class="border-t border-line"></div>
+  </div>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <aside class="lg:col-span-3">
+        <div class="eyebrow">I. The Name</div>
+        <h2 class="serif-display text-3xl mt-4">Meridian</h2>
+        <p class="mt-2 text-muted text-sm italic">
+          /m&#601;&#712;r&#618;di&#601;n/<br/>
+          <span class="not-italic">noun.</span>
+        </p>
+      </aside>
+      <div class="lg:col-span-9 space-y-5 text-lg leading-relaxed">
+        <p>
+          A meridian is a line drawn from pole to pole &mdash; a shared vertical
+          between places that will never meet. We chose the word because our
+          coffee is exactly that: a thin, careful connection between a farmer
+          in the highlands of Ethiopia and the quiet kitchen in which you pour
+          your first cup of the morning.
+        </p>
+        <p>
+          Every roast we make is a meridian: the line between where the coffee
+          was grown and where it will finally be tasted. Our job is to keep
+          that line clean &mdash; no shortcuts, no drift, no distortion. Just
+          the bean, the roast, and the ritual it belongs to.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-10">
+    <div class="border-t border-line"></div>
+  </div>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <aside class="lg:col-span-3">
+        <div class="eyebrow">II. The Philosophy</div>
+        <h2 class="serif-display text-3xl mt-4">Slow is a <span class="italic">feature</span>.</h2>
+      </aside>
+      <div class="lg:col-span-9 space-y-5 text-lg leading-relaxed">
+        <p>
+          We are, by any modern standard, a slow company. Our roasts are small
+          &mdash; twelve kilos at a time, not two hundred. Our releases are
+          sparse &mdash; three core lots, not thirty. Our copy is written by
+          hand, by humans, usually after a long cup.
+        </p>
+        <p>
+          This isn't a marketing position. It's the only way we know to keep
+          the promise a <strong>craft coffee roaster brand story</strong> is
+          supposed to make: that the cup in front of you is the best one we
+          could possibly put there, and that we can tell you exactly why.
+        </p>
+        <p>
+          Slow lets us taste every batch before it ships. Slow lets us sit with
+          a lot for weeks before we write the tasting notes. Slow lets us send
+          back an importer's sample if the cup doesn't match the story. It
+          costs us volume. It earns us honesty.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-10">
+    <div class="border-t border-line"></div>
+  </div>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <aside class="lg:col-span-3">
+        <div class="eyebrow">III. The Sourcing</div>
+        <h2 class="serif-display text-3xl mt-4">Every bean has an <span class="italic">address</span>.</h2>
+      </aside>
+      <div class="lg:col-span-9 space-y-5 text-lg leading-relaxed">
+        <p>
+          We buy through importers who publish the farmgate price &mdash; what
+          the producer actually earns, not what we paid to move the coffee
+          across an ocean. We name the farm, the variety, the altitude, the
+          processing method, and the harvest. If any of those are missing from
+          a sample sheet, we don't place the order.
+        </p>
+        <p>
+          We pay well above commodity. For the specialty trade, that's table
+          stakes &mdash; but we'll be publishing the exact numbers for every
+          release, because transparency that isn't measurable is just
+          marketing.
+        </p>
+        <p>
+          Our launch releases come from three producers we've spent a year
+          cupping and corresponding with: Abenezer Fetene's washing station
+          in Yirgacheffe, Finca La Esperanza in Huila, and the Da Mata family
+          in Alta Mogiana. Their stories arrive with every bag.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-10">
+    <div class="border-t border-line"></div>
+  </div>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <aside class="lg:col-span-3">
+        <div class="eyebrow">IV. The Roasting</div>
+        <h2 class="serif-display text-3xl mt-4">Logged, tasted, <span class="italic">repeated</span>.</h2>
+      </aside>
+      <div class="lg:col-span-9 space-y-5 text-lg leading-relaxed">
+        <p>
+          We roast on a restored 12kg Probat from 1979 in a converted
+          railway arch. Every batch is logged &mdash; charge temp, turning
+          point, yellowing, first crack, drop &mdash; and every batch is
+          cupped twenty-four hours later against its reference.
+        </p>
+        <p>
+          If a roast drifts by more than ninety seconds on development time,
+          it's de-listed for the month. If it drifts by more than fifteen
+          seconds, it gets a note on the bag explaining why this cup might
+          taste a touch different from the last.
+        </p>
+        <p>
+          Roasting is a craft you can fake for a while &mdash; most people
+          won't notice a muddled cup. But you can't fake it forever. Meridian
+          is our attempt to never start.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-10">
+    <div class="border-t border-line"></div>
+  </div>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <aside class="lg:col-span-3">
+        <div class="eyebrow">V. The Editorial</div>
+        <h2 class="serif-display text-3xl mt-4">A <span class="italic">magazine</span>, not a feed.</h2>
+      </aside>
+      <div class="lg:col-span-9 space-y-5 text-lg leading-relaxed">
+        <p>
+          A coffee brand without writing is just a label. We believe our readers
+          &mdash; our drinkers &mdash; deserve more than product copy and
+          grinder recommendations. Every Meridian release arrives with an
+          essay: sometimes about origin, sometimes about extraction, sometimes
+          simply about ritual.
+        </p>
+        <p>
+          We publish slowly, quarterly to start. No newsletter churn, no daily
+          dispatches, no engagement metrics on the masthead. Only work we'd
+          want to read ourselves, written by the same people pulling the
+          shots.
+        </p>
+        <p>
+          This is a <a href="/" class="underline decoration-accent underline-offset-4 hover:text-accent">specialty coffee brand</a>
+          that wants to sit on the shelf next to the grinder, not scroll past
+          you on the phone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[color:var(--color-cream)] dark:bg-[color:rgba(255,255,255,0.03)] border-y border-line mt-8">
+    <div class="max-w-5xl mx-auto px-6 sm:px-10 py-20 text-center">
+      <div class="eyebrow mb-6">Launching soon</div>
+      <h2 class="serif-display text-4xl sm:text-5xl mb-6 max-w-2xl mx-auto">
+        If any of this sounds like <span class="italic text-accent">your kind of coffee</span>&hellip;
+      </h2>
+      <p class="text-muted text-lg max-w-xl mx-auto">
+        Join the waitlist. We'll send one quiet dispatch when our first release
+        is ready &mdash; and a free bag to the first hundred.
+      </p>
+      <div class="mx-auto max-w-md mt-10">
+        <WaitlistForm variant="inline" />
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Base>
