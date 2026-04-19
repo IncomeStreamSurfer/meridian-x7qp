@@ -1,0 +1,33 @@
+---
+---
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Toggle dark and light theme"
+  class="group inline-flex items-center gap-2 text-xs tracking-widest uppercase text-muted hover:text-fg transition-colors"
+>
+  <span class="inline-flex w-8 h-4 rounded-full border border-current relative">
+    <span id="theme-knob" class="absolute top-[1px] left-[1px] w-[14px] h-[14px] rounded-full bg-current transition-transform duration-300"></span>
+  </span>
+  <span id="theme-label">Light</span>
+</button>
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('theme-toggle');
+    const knob = document.getElementById('theme-knob');
+    const label = document.getElementById('theme-label');
+    if (!btn || !knob || !label) return;
+    function apply(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('meridian-theme', theme); } catch (e) {}
+      knob.style.transform = theme === 'dark' ? 'translateX(16px)' : 'translateX(0)';
+      label.textContent = theme === 'dark' ? 'Dark' : 'Light';
+    }
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    apply(current);
+    btn.addEventListener('click', function () {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+    });
+  })();
+</script>

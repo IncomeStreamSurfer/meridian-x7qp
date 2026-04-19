@@ -1,0 +1,74 @@
+---
+interface Props {
+  variant?: 'hero' | 'inline';
+}
+const { variant = 'hero' } = Astro.props;
+---
+<form
+  id="waitlist-form"
+  method="POST"
+  action="/api/waitlist"
+  class={variant === 'hero'
+    ? 'mt-10 w-full max-w-md mx-auto'
+    : 'mt-6 w-full max-w-md'}
+  novalidate
+>
+  <label for="wl-email" class="sr-only">Email address</label>
+  <div class="flex flex-col sm:flex-row gap-2 border-b border-line pb-2 focus-within:border-fg transition-colors">
+    <input
+      id="wl-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="your@address.com"
+      class="flex-1 bg-transparent text-fg placeholder:text-muted outline-none text-base py-2 px-1 font-serif"
+    />
+    <button
+      type="submit"
+      class="group inline-flex items-center justify-center gap-2 px-5 py-2 text-xs tracking-widest uppercase text-fg border border-current rounded-full hover:bg-fg hover:text-bg transition-colors"
+    >
+      <span id="wl-btn-label">Request Access</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
+        <path d="M1 6h10M7 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+    </button>
+  </div>
+  <p id="wl-message" class="mt-3 text-xs text-muted min-h-[1em]" aria-live="polite"></p>
+</form>
+<script is:inline>
+  (function () {
+    const form = document.getElementById('waitlist-form');
+    if (!form) return;
+    const emailEl = document.getElementById('wl-email');
+    const msg = document.getElementById('wl-message');
+    const label = document.getElementById('wl-btn-label');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (emailEl && emailEl.value || '').trim();
+      if (!email || !/.+@.+\..+/.test(email)) {
+        if (msg) msg.textContent = 'Please enter a valid email.';
+        return;
+      }
+      if (label) label.textContent = 'Sending…';
+      if (msg) msg.textContent = '';
+      try {
+        const res = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, source: window.location.pathname }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          window.location.href = '/thanks';
+          return;
+        }
+        if (msg) msg.textContent = data.error || 'Something went wrong. Please try again.';
+        if (label) label.textContent = 'Request Access';
+      } catch (err) {
+        if (msg) msg.textContent = 'Network error — please try again.';
+        if (label) label.textContent = 'Request Access';
+      }
+    });
+  })();
+</script>
